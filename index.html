@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WhyDots davomat</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+
+<body class="bg-white text-slate-800 min-h-screen">
+    <section id="loginView" class="hidden min-h-screen grid place-items-center p-4 bg-slate-100">
+        <form id="loginForm" class="w-full max-w-sm bg-white rounded-xl border-t-8 border-[#1e2f5e] p-6 space-y-3">
+            <h1 class="text-2xl font-bold">WhyDots davomat</h1>
+            <input id="login" placeholder="Login" required class="w-full border rounded-lg p-3">
+            <input id="parol" type="password" placeholder="Parol" required class="w-full border rounded-lg p-3">
+            <p id="xato" class="text-red-600 text-sm"></p>
+            <button class="w-full bg-[#1e2f5e] text-white rounded-lg p-3 font-semibold">Kirish</button>
+        </form>
+    </section>
+
+    <div id="appView" class="hidden">
+        <header class="bg-[#1e2f5e] text-white h-14 px-4 flex items-center justify-between">
+            <b class="text-2xl">whydots</b>
+            <div class="flex gap-4 text-sm">
+                <button id="export">Zaxira olish</button>
+                <label class="cursor-pointer">Tiklash<input id="import" type="file" accept=".json"
+                        class="hidden"></label>
+                <button id="chiqish">Chiqish</button>
+            </div>
+        </header>
+        <div class="md:flex">
+            <aside id="groups" class="flex md:flex-col overflow-x-auto md:w-28 shrink-0 border-r"></aside>
+            <main class="flex-1 min-w-0 p-4 space-y-4">
+                <form id="groupForm" class="hidden bg-slate-50 border rounded-xl p-4 space-y-3">
+                    <div class="grid sm:grid-cols-4 gap-3 text-sm">
+                        <label>Guruh nomi<input name="name" required class="w-full border rounded-lg p-2"></label>
+                        <label>Dars vaqti<input name="time" type="time" required
+                                class="w-full border rounded-lg p-2"></label>
+                        <label>Boshlanishi<input name="start" type="date" required
+                                class="w-full border rounded-lg p-2"></label>
+                        <label>Tugashi<input name="end" type="date" required
+                                class="w-full border rounded-lg p-2"></label>
+                    </div>
+                    <div id="days" class="flex flex-wrap gap-3 text-sm"></div>
+                    <button class="bg-[#1e2f5e] text-white rounded-lg px-4 py-2">Saqlash</button>
+                    <button type="button" id="cancel" class="px-4 py-2">Bekor qilish</button>
+                </form>
+                <section id="groupView" class="space-y-4"></section>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
